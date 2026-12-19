@@ -210,7 +210,7 @@ sketchybar --add item aerospace.layout right \
 
 # 1-Click Layout Popup Menu Items
 LAYOUT_KEYS=("columns" "grid" "rows" "accordion" "float" "fullscreen")
-LAYOUT_LABELS=("Columns (Vertical)" "2×2 Grid (Rectangles)" "Rows (Horizontal)" "Accordion Cards" "Toggle Float / Tile" "Toggle Fullscreen")
+LAYOUT_LABELS=("Columns (Vertical)" "Grid (Equal Rectangles)" "Rows (Horizontal)" "Accordion Cards" "Toggle Float / Tile" "Toggle Fullscreen")
 LAYOUT_ICONS=("󰙀" "󰕰" "󰕭" "󰓩" "󰖲" "󰊓")
 
 for i in "${!LAYOUT_KEYS[@]}"; do

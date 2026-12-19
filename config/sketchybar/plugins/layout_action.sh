@@ -44,13 +44,14 @@ case "$ACTION" in
     "$AS" layout tiles horizontal 2>/dev/null || true
     get_workspace_windows
     COUNT=${#WIDS[@]}
+    # Pair every two windows vertically -> 4=2x2, 6=3x2, 8=4x2 equal rectangles!
     if [ "$COUNT" -ge 3 ]; then
-      "$AS" focus --window-id "${WIDS[1]}" 2>/dev/null || true
-      "$AS" join-with left 2>/dev/null || true
-    fi
-    if [ "$COUNT" -ge 4 ]; then
-      "$AS" focus --window-id "${WIDS[3]}" 2>/dev/null || true
-      "$AS" join-with left 2>/dev/null || true
+      i=1
+      while [ "$i" -lt "$COUNT" ]; do
+        "$AS" focus --window-id "${WIDS[$i]}" 2>/dev/null || true
+        "$AS" join-with left 2>/dev/null || true
+        i=$((i + 2))
+      done
     fi
     "$AS" balance-sizes 2>/dev/null || true
     ;;
