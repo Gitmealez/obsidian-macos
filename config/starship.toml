@@ -1,0 +1,71 @@
+# Obsidian Glass — Starship Prompt
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$python\
+$rust\
+$golang\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = true
+
+[directory]
+style = "bold #ffffff"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+read_only_style = "#fda4af"
+
+[git_branch]
+symbol = " "
+style = "bold #cbd5e1"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#6ee7b7"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "*"
+modified = "~"
+staged = "+"
+deleted = "×"
+
+[nodejs]
+symbol = " "
+style = "#8c96a8"
+format = "[$symbol($version )]($style)"
+
+[python]
+symbol = " "
+style = "#8c96a8"
+format = "[$symbol($version )]($style)"
+
+[rust]
+symbol = " "
+style = "#8c96a8"
+format = "[$symbol($version )]($style)"
+
+[golang]
+symbol = " "
+style = "#8c96a8"
+format = "[$symbol($version )]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "#8c96a8"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](bold #ffffff)"
+error_symbol = "[❯](bold #fca5a5)"
+vimcmd_symbol = "[❮](bold #e5e7eb)"

@@ -1,0 +1,236 @@
+#!/bin/bash
+
+# Obsidian Glass — Zero-Redundancy SketchyBar (Dual-Bar Mode)
+# Native macOS menu bar handles: Clock, Wi-Fi, Control Center, Tray Icons
+# SketchyBar handles: Workspaces, Layout, Now Playing, Quick Actions, Live Net Speed, Tailscale
+
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+source "$CONFIG_DIR/colors.sh"
+
+# Floating frosted obsidian glass island cleanly below the native menu bar
+sketchybar --bar \
+  position=top \
+  height=36 \
+  y_offset=6 \
+  margin=14 \
+  corner_radius=12 \
+  blur_radius=24 \
+  font_smoothing=on \
+  color="$BAR_BG" \
+  border_width=1 \
+  border_color="$BAR_BORDER" \
+  padding_left=10 \
+  padding_right=10 \
+  shadow=on \
+  topmost=off \
+  sticky=on
+
+# Global defaults (crisp integer font sizes for razor-sharp 3440x1440 rendering)
+sketchybar --default \
+  updates=when_shown \
+  icon.font="$FONT_MONO:Medium:14.0" \
+  icon.color="$TEXT_PRIMARY" \
+  icon.padding_left=6 \
+  icon.padding_right=4 \
+  label.font="$FONT_TEXT:Medium:13.0" \
+  label.color="$TEXT_PRIMARY" \
+  label.padding_left=4 \
+  label.padding_right=8 \
+  background.corner_radius=9 \
+  background.height=24 \
+  background.drawing=off
+
+# Custom AeroSpace event
+sketchybar --add event aerospace_workspace_change
+
+# ── LEFT: Workspaces + Active App + Layout Indicator ───────────────────────
+
+WS_NAMES=("1" "2" "3" "4" "5")
+WS_LABELS=("Code" "Web" "AI" "Comms" "Docs")
+WS_ICONS=("󰨞" "󰖟" "󰚩" "󰭹" "󰈙")
+
+for i in "${!WS_NAMES[@]}"; do
+  sid="${WS_NAMES[$i]}"
+  label="${WS_LABELS[$i]}"
+  icon="${WS_ICONS[$i]}"
+
+  sketchybar --add item "space.$sid" left \
+    --subscribe "space.$sid" aerospace_workspace_change front_app_switched mouse.entered mouse.exited mouse.clicked \
+    --set "space.$sid" \
+      update_freq=5 \
+      icon="$icon" \
+      icon.font="$FONT_MONO:Regular:14.0" \
+      icon.color="$TEXT_SECONDARY" \
+      icon.padding_left=8 \
+      icon.padding_right=5 \
+      label="$sid · $label" \
+      label.font="$FONT_TEXT:Medium:13.0" \
+      label.color="$TEXT_SECONDARY" \
+      label.padding_left=2 \
+      label.padding_right=9 \
+      background.color="$PILL_BG" \
+      background.border_width=1 \
+      background.border_color="$PILL_BORDER" \
+      background.corner_radius=9 \
+      background.height=24 \
+      background.drawing=on \
+      padding_left=3 \
+      padding_right=3 \
+      script="$PLUGIN_DIR/aerospace.sh $sid"
+done
+
+# ── CENTER: Now Playing Media (Click to Play/Pause) ────────────────────────
+
+sketchybar --add item media center \
+  --set media \
+    update_freq=4 \
+    icon="󰎈" \
+    icon.color="$ACCENT" \
+    icon.padding_left=10 \
+    icon.padding_right=6 \
+    label.font="$FONT_TEXT:Medium:12.5" \
+    label.color="$TEXT_PRIMARY" \
+    label.max_chars=42 \
+    label.padding_right=10 \
+    background.color="$PILL_BG" \
+    background.border_width=1 \
+    background.border_color="$PILL_BORDER" \
+    background.drawing=on \
+    drawing=off \
+    click_script="$PLUGIN_DIR/media.sh toggle" \
+    script="$PLUGIN_DIR/media.sh"
+
+# ── RIGHT: Tailscale + Live Net Speed + Quick-Action Pills ─────────────────
+
+# Tailscale VPN status pill
+sketchybar --add item tailscale right \
+  --set tailscale \
+    update_freq=10 \
+    icon="󰒄" \
+    icon.color="$TEXT_SECONDARY" \
+    icon.padding_left=9 \
+    icon.padding_right=5 \
+    label="TS" \
+    label.font="$FONT_TEXT:Medium:12.0" \
+    label.color="$TEXT_SECONDARY" \
+    label.padding_right=9 \
+    background.color="$PILL_BG" \
+    background.border_width=1 \
+    background.border_color="$PILL_BORDER" \
+    background.drawing=on \
+    padding_left=4 \
+    padding_right=2 \
+    click_script="open -a Tailscale" \
+    script="$PLUGIN_DIR/tailscale.sh"
+
+# Live Network Throughput (↓ / ↑)
+sketchybar --add item netspeed right \
+  --set netspeed \
+    update_freq=2 \
+    icon="󰓅" \
+    icon.color="$ACCENT" \
+    icon.padding_left=9 \
+    icon.padding_right=5 \
+    label="↓ 0K  ↑ 0K" \
+    label.font="$FONT_MONO:Medium:12.0" \
+    label.color="$TEXT_PRIMARY" \
+    label.padding_right=9 \
+    background.color="$PILL_BG" \
+    background.border_width=1 \
+    background.border_color="$PILL_BORDER" \
+    background.drawing=on \
+    padding_left=4 \
+    padding_right=2 \
+    script="$PLUGIN_DIR/netspeed.sh"
+
+# Divider before Layout Controls
+sketchybar --add item right.divider right \
+  --set right.divider \
+    icon="|" \
+    icon.font="$FONT_TEXT:Light:13.0" \
+    icon.color="$TEXT_MUTED" \
+    icon.padding_left=6 \
+    icon.padding_right=6 \
+    label.drawing=off
+
+# Balance button on the right
+sketchybar --add item action.balance right \
+  --set action.balance \
+    icon="󰕰" \
+    icon.color="$TEXT_SECONDARY" \
+    icon.padding_left=8 \
+    icon.padding_right=4 \
+    label="Balance" \
+    label.font="$FONT_TEXT:Medium:12.0" \
+    label.color="$TEXT_SECONDARY" \
+    label.padding_right=8 \
+    background.color="$PILL_BG" \
+    background.border_width=1 \
+    background.border_color="$PILL_BORDER" \
+    background.drawing=on \
+    padding_left=3 \
+    padding_right=3 \
+    click_script="/opt/homebrew/bin/aerospace balance-sizes" \
+    script="$PLUGIN_DIR/hover.sh" \
+  --subscribe action.balance mouse.entered mouse.exited
+
+# AeroSpace layout pill (click to open 1-click Obsidian Glass Layout Menu!)
+sketchybar --add item aerospace.layout right \
+  --set aerospace.layout \
+    update_freq=3 \
+    icon="󰙀" \
+    icon.font="$FONT_MONO:Regular:13.0" \
+    icon.color="$ACCENT" \
+    icon.padding_left=8 \
+    icon.padding_right=4 \
+    label="Tiled" \
+    label.font="$FONT_TEXT:Medium:12.0" \
+    label.color="$TEXT_SECONDARY" \
+    label.padding_right=8 \
+    background.color="$PILL_BG" \
+    background.border_width=1 \
+    background.border_color="$PILL_BORDER" \
+    background.drawing=on \
+    padding_left=3 \
+    padding_right=3 \
+    popup.align=right \
+    popup.height=30 \
+    popup.blur_radius=24 \
+    popup.background.color=0xe60a0c10 \
+    popup.background.border_width=1 \
+    popup.background.border_color=0x55ffffff \
+    popup.background.corner_radius=10 \
+    popup.background.shadow.drawing=on \
+    popup.background.shadow.color=0x88000000 \
+    popup.background.shadow.distance=6 \
+    click_script="/opt/homebrew/bin/sketchybar --set aerospace.layout popup.drawing=toggle" \
+    script="$PLUGIN_DIR/layout.sh" \
+  --subscribe aerospace.layout aerospace_workspace_change front_app_switched mouse.exited.global
+
+# 1-Click Layout Popup Menu Items
+LAYOUT_KEYS=("columns" "grid" "rows" "accordion" "float" "fullscreen")
+LAYOUT_LABELS=("Columns (Vertical)" "2×2 Grid (Rectangles)" "Rows (Horizontal)" "Accordion Cards" "Toggle Float / Tile" "Toggle Fullscreen")
+LAYOUT_ICONS=("󰙀" "󰕰" "󰕭" "󰓩" "󰖲" "󰊓")
+
+for i in "${!LAYOUT_KEYS[@]}"; do
+  key="${LAYOUT_KEYS[$i]}"
+  lbl="${LAYOUT_LABELS[$i]}"
+  ico="${LAYOUT_ICONS[$i]}"
+
+  sketchybar --add item "layout.menu.$key" popup.aerospace.layout \
+    --set "layout.menu.$key" \
+      icon="$ico" \
+      icon.font="$FONT_MONO:Regular:13.5" \
+      icon.color="$ACCENT" \
+      icon.padding_left=12 \
+      icon.padding_right=8 \
+      label="$lbl" \
+      label.font="$FONT_TEXT:Medium:12.5" \
+      label.color="$TEXT_PRIMARY" \
+      label.padding_right=14 \
+      background.drawing=off \
+      click_script="$PLUGIN_DIR/layout_action.sh $key"
+done
+
+sketchybar --update

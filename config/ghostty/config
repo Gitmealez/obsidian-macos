@@ -1,0 +1,55 @@
+# Obsidian Glass — Ghostty Configuration
+font-family = JetBrainsMono Nerd Font
+font-size = 13.5
+font-thicken = true
+
+# Frosted Obsidian Glass look
+background = #0b0d12
+foreground = #f2f5f9
+background-opacity = 0.86
+background-blur-radius = 28
+
+# Window & chrome
+macos-titlebar-style = hidden
+macos-window-shadow = true
+window-padding-x = 16
+window-padding-y = 14
+window-padding-balance = true
+window-save-state = always
+
+# Cursor & selection
+cursor-color = #ffffff
+cursor-text = #0b0d12
+cursor-style = bar
+cursor-style-blink = true
+selection-background = #272b36
+selection-foreground = #ffffff
+
+# Obsidian Glass 16-color palette
+palette = 0=#161a22
+palette = 1=#fda4af
+palette = 2=#6ee7b7
+palette = 3=#fcd34d
+palette = 4=#7dd3fc
+palette = 5=#c4b5fd
+palette = 6=#67e8f9
+palette = 7=#cbd5e1
+palette = 8=#475569
+palette = 9=#fb7185
+palette = 10=#34d399
+palette = 11=#fbbf24
+palette = 12=#38bdf8
+palette = 13=#a78bfa
+palette = 14=#22d3ee
+palette = 15=#f8fafc
+
+# Ergonomics & Claude Code compatibility
+macos-option-as-alt = true
+shell-integration = zsh
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+confirm-close-surface = false
+
+# Obsidian Glass icy-blue cursor trail shader
+custom-shader = shaders/obsidian-cursor.glsl
+custom-shader-animation = always

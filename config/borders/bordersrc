@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# Minimal White on Obsidian — JankyBorders Configuration
+options=(
+    style=round
+    width=3.0
+    hidpi=on
+    active_color=0xd9ffffff
+    inactive_color=0x2effffff
+    background_color=0x00000000
+)
+
+/opt/homebrew/bin/borders "${options[@]}"
