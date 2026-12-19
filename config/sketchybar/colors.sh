@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Minimal White on Obsidian — Unified SketchyBar Color Palette
-export BAR_BG=0xd90a0c10
+export BAR_BG=0xf00a0c10
 export BAR_BORDER=0x2cffffff
 
 export PILL_BG=0x8815181f

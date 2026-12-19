@@ -8,21 +8,21 @@ CONFIG_DIR="$HOME/.config/sketchybar"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 source "$CONFIG_DIR/colors.sh"
 
-# Floating frosted obsidian glass island cleanly below the native menu bar
+# Floating obsidian bar cleanly below the native menu bar (no bleed halo)
 sketchybar --bar \
   position=top \
   height=36 \
   y_offset=6 \
   margin=14 \
   corner_radius=12 \
-  blur_radius=24 \
+  blur_radius=0 \
   font_smoothing=on \
   color="$BAR_BG" \
   border_width=1 \
   border_color="$BAR_BORDER" \
   padding_left=10 \
   padding_right=10 \
-  shadow=on \
+  shadow=off \
   topmost=off \
   sticky=on
 
